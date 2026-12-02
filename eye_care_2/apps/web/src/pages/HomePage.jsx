@@ -1,0 +1,530 @@
+
+import React from 'react';
+import { Helmet } from 'react-helmet';
+import { motion } from 'framer-motion';
+import { Button } from '@/components/ui/button';
+import StatCard from '@/components/StatCard.jsx';
+import ServiceCard from '@/components/ServiceCard.jsx';
+import OfferCard from '@/components/OfferCard.jsx';
+import DoctorCard from '@/components/DoctorCard.jsx';
+import TestimonialCard from '@/components/TestimonialCard.jsx';
+import { 
+  Users, 
+  Award, 
+  DollarSign, 
+  Activity,
+  Stethoscope,
+  Eye,
+  Microscope,
+  Glasses,
+  CheckCircle,
+  Calendar,
+  ClipboardList,
+  Sparkles,
+  MapPin
+} from 'lucide-react';
+
+function HomePage({ onBookingClick }) {
+  const stats = [
+    { icon: Users, number: '10,000+', label: 'Happy patients' },
+    { icon: Award, number: '15+', label: 'Expert doctors' },
+    { icon: DollarSign, number: '₹100', label: 'Starting from' },
+    { icon: Activity, number: '98%', label: 'Success rate' }
+  ];
+
+  const services = [
+    {
+      icon: Stethoscope,
+      title: 'General consultation',
+      description: 'Comprehensive eye health checkups with experienced ophthalmologists at affordable rates'
+    },
+    {
+      icon: Eye,
+      title: 'Complete eye care',
+      description: 'Advanced treatments for cataracts, glaucoma, and other eye conditions with modern equipment'
+    },
+    {
+      icon: Microscope,
+      title: 'Eye diagnostics',
+      description: 'State-of-the-art diagnostic services including retinal scans and visual field tests'
+    },
+    {
+      icon: Glasses,
+      title: 'Eyeglasses & lenses',
+      description: 'Wide range of prescription glasses and contact lenses at competitive prices'
+    }
+  ];
+
+  const whyChooseUs = [
+    'Affordable pricing for everyone',
+    'Trusted by thousands of patients',
+    'Team of experienced doctors',
+    'Modern diagnostic equipment'
+  ];
+
+  const doctors = [
+    {
+      image: 'https://images.unsplash.com/photo-1588966915713-6d43603478e5',
+      name: 'Dr. Priya Sharma',
+      specialty: 'Cataract specialist'
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1614579093335-b6ab37ddaace',
+      name: 'Dr. Rajesh Kumar',
+      specialty: 'Pediatric ophthalmologist'
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1644325799693-e9b359f828ca',
+      name: 'Dr. Anita Patel',
+      specialty: 'Retina surgeon'
+    }
+  ];
+
+  const offers = [
+    {
+      title: 'Consultation offer',
+      price: '₹100',
+      description: 'Get expert eye consultation at just ₹100 with our qualified ophthalmologists'
+    },
+    {
+      title: 'Free cataract surgery',
+      price: 'FREE',
+      description: 'Completely free cataract surgery for eligible patients under our community program'
+    },
+    {
+      title: 'Diagnostics discount',
+      price: '40% OFF',
+      description: 'Save 40% on all eye diagnostic tests including retinal scans and field tests'
+    },
+    {
+      title: 'Eyeglasses deal',
+      price: 'From ₹500',
+      description: 'Quality prescription eyeglasses starting at just ₹500 with warranty'
+    }
+  ];
+
+  const testimonials = [
+    {
+      rating: 5,
+      review: 'Very caring and affordable service. The doctors took their time to explain everything and the staff was extremely helpful.',
+      patientName: 'Meera Desai'
+    },
+    {
+      rating: 5,
+      review: 'Excellent experience. Got my cataract surgery done here and the results are amazing. Highly recommend their services.',
+      patientName: 'Amit Verma'
+    },
+    {
+      rating: 5,
+      review: 'Best eye clinic in the city. Modern equipment and professional staff. My whole family comes here for eye care.',
+      patientName: 'Lakshmi Iyer'
+    }
+  ];
+
+  const processSteps = [
+    {
+      icon: Calendar,
+      title: 'Book appointment',
+      description: 'Schedule your visit online or call us'
+    },
+    {
+      icon: ClipboardList,
+      title: 'Visit clinic',
+      description: 'Come to our clinic at your scheduled time'
+    },
+    {
+      icon: Microscope,
+      title: 'Get diagnosis',
+      description: 'Receive comprehensive eye examination'
+    },
+    {
+      icon: Sparkles,
+      title: 'Start treatment',
+      description: 'Begin your personalized care plan'
+    }
+  ];
+
+  return (
+    <>
+      <Helmet>
+        <title>Eye Care Clinic - Affordable Eye Care Services</title>
+        <meta
+          name="description"
+          content="Expert eye care services starting from ₹100. Free cataract surgery, 40% OFF diagnostics, and eyeglasses from ₹500. Book your appointment today."
+        />
+      </Helmet>
+
+      <div className="min-h-screen">
+        <section className="relative min-h-screen flex items-center pt-20 pb-16">
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5" />
+          
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <motion.div
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8 }}
+                className="space-y-8"
+              >
+                <h1 className="text-5xl md:text-6xl font-bold leading-tight" style={{ letterSpacing: '-0.02em' }}>
+                  Your trusted partner for quality eye care
+                </h1>
+                <div className="space-y-4">
+                  {[
+                    'Expert consultation from ₹100',
+                    'Free cataract surgery program',
+                    'Diagnostics at 40% discount',
+                    'Eyeglasses starting from ₹500'
+                  ].map((item, index) => (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
+                      className="flex items-center gap-3"
+                    >
+                      <CheckCircle className="w-6 h-6 text-secondary flex-shrink-0" />
+                      <span className="text-lg text-foreground">{item}</span>
+                    </motion.div>
+                  ))}
+                </div>
+                <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                  <Button
+                    onClick={onBookingClick}
+                    size="lg"
+                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-lg px-8 transition-all duration-200 active:scale-[0.98]"
+                  >
+                    Book appointment
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="text-lg px-8 border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 active:scale-[0.98]"
+                    onClick={() => window.open('tel:+919876543210')}
+                  >
+                    Call now
+                  </Button>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="relative"
+              >
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+                  <img
+                    src="/Users/anshkumarshaw/Downloads/logosusthodisha.png"
+                    alt="Doctor consulting with patient at Eye Care Clinic"
+                    className="w-full h-[600px] object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 bg-muted">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {stats.map((stat, index) => (
+                <StatCard
+                  key={index}
+                  icon={stat.icon}
+                  number={stat.number}
+                  label={stat.label}
+                  delay={index * 0.1}
+                />
+              ))}
+            </div>
+            <div className="flex justify-center mt-12">
+              <Button
+                onClick={() => document.querySelector('#services').scrollIntoView({ behavior: 'smooth' })}
+                size="lg"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-200 active:scale-[0.98]"
+              >
+                View all services
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        <section id="services" className="py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ letterSpacing: '-0.02em' }}>
+                Our services
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Comprehensive eye care solutions tailored to your needs
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {services.map((service, index) => (
+                <ServiceCard
+                  key={index}
+                  icon={service.icon}
+                  title={service.title}
+                  description={service.description}
+                  delay={index * 0.1}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="py-24 bg-muted">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <motion.div
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1659622056242-464f9e970009"
+                  alt="Modern eye care clinic interior with advanced equipment"
+                  className="w-full h-[500px] object-cover rounded-3xl shadow-2xl"
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+                className="space-y-6"
+              >
+                <h2 className="text-4xl md:text-5xl font-bold" style={{ letterSpacing: '-0.02em' }}>
+                  Why choose us
+                </h2>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  We're committed to providing accessible, high-quality eye care for everyone in our community
+                </p>
+                <div className="space-y-4 pt-4">
+                  {whyChooseUs.map((item, index) => (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: index * 0.1 }}
+                      className="flex items-center gap-3"
+                    >
+                      <div className="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0">
+                        <CheckCircle className="w-5 h-5 text-secondary" />
+                      </div>
+                      <span className="text-lg text-foreground">{item}</span>
+                    </motion.div>
+                  ))}
+                </div>
+                <Button
+                  onClick={onBookingClick}
+                  size="lg"
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground mt-8 transition-all duration-200 active:scale-[0.98]"
+                >
+                  Learn more
+                </Button>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ letterSpacing: '-0.02em' }}>
+                Meet our doctors
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Experienced specialists dedicated to your vision health
+              </p>
+            </motion.div>
+
+            <div className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide">
+              {doctors.map((doctor, index) => (
+                <DoctorCard
+                  key={index}
+                  image={doctor.image}
+                  name={doctor.name}
+                  specialty={doctor.specialty}
+                  delay={index * 0.1}
+                  onBookClick={onBookingClick}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-24 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ letterSpacing: '-0.02em' }}>
+                Special offers
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Take advantage of our limited-time healthcare offers
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {offers.map((offer, index) => (
+                <OfferCard
+                  key={index}
+                  title={offer.title}
+                  price={offer.price}
+                  description={offer.description}
+                  delay={index * 0.1}
+                  onBookClick={onBookingClick}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ letterSpacing: '-0.02em' }}>
+                Patient testimonials
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Hear from our satisfied patients
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {testimonials.map((testimonial, index) => (
+                <TestimonialCard
+                  key={index}
+                  rating={testimonial.rating}
+                  review={testimonial.review}
+                  patientName={testimonial.patientName}
+                  delay={index * 0.1}
+                />
+              ))}
+            </div>
+
+            <div className="flex justify-center mt-12">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 active:scale-[0.98]"
+              >
+                View more reviews
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        <section className="py-24 bg-muted">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center mb-16"
+            >
+              <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ letterSpacing: '-0.02em' }}>
+                How it works
+              </h2>
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+                Simple steps to better vision
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {processSteps.map((step, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="relative"
+                >
+                  <div className="bg-card rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300">
+                    <div className="flex flex-col items-center text-center space-y-4">
+                      <div className="w-16 h-16 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-2xl font-bold">
+                        {index + 1}
+                      </div>
+                      <step.icon className="w-10 h-10 text-primary" />
+                      <h3 className="text-xl font-semibold text-foreground">
+                        {step.title}
+                      </h3>
+                      <p className="text-muted-foreground">
+                        {step.description}
+                      </p>
+                    </div>
+                  </div>
+                  {index < processSteps.length - 1 && (
+                    <div className="hidden lg:block absolute top-1/2 -right-4 w-8 h-0.5 bg-primary/30" />
+                  )}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="bg-gradient-to-br from-primary to-primary/80 rounded-3xl p-12 md:p-16 text-center shadow-2xl"
+            >
+              <h2 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-6" style={{ letterSpacing: '-0.02em' }}>
+                Visit us today
+              </h2>
+              <p className="text-lg text-primary-foreground/90 max-w-2xl mx-auto mb-8">
+                123 Medical Plaza, Healthcare District, Mumbai 400001
+              </p>
+              <Button
+                size="lg"
+                variant="secondary"
+                className="bg-white text-primary hover:bg-white/90 text-lg px-8 transition-all duration-200 active:scale-[0.98]"
+                onClick={() => window.open('https://maps.google.com', '_blank')}
+              >
+                <MapPin className="w-5 h-5 mr-2" />
+                Get directions
+              </Button>
+            </motion.div>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}
+
+export default HomePage;
